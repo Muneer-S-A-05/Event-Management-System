@@ -133,8 +133,8 @@
         <!-- Create Event -->
         <div class="modal-body">
         <form method="POST" action="{{url_for('club')}}">
-            <input type="hidden" id="edpassingEvtId" name="event_id">
             {{eform.hidden_tag()}}
+            <input type="hidden" id="edpassingEvtId" name="event_id">
             <!--{{eform.title.label}}
             {{eform.title(class='form-control')}}<br>
             {{eform.desc.label}}
@@ -148,9 +148,10 @@
             <label for="description">Description</label><br>
             <input type="text" id="edescription" name="description" class="form-control" required><br>
             <label for="category">Category</label><br>
-            <input type="text" id="ecategory" name="category" class="form-control" required><br>
+            {{eform.category(class='form-control',id="ecategory")}}<br>
+            <!--<input type="text" id="ecategory" name="category" class="form-control" required><br>-->
             <label for="reglink">Registration Link (optional)</label><br>
-            <input type="text" id="ereglink" name="reglink" class="form-control" required><br>
+            <input type="text" id="ereglink" name="reglink" class="form-control"><br>
         </div>
         <div class="modal-actions">
             <button class="btn" id="editEvt" name="edit_event">Save</button>

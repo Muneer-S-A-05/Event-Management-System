@@ -1,5 +1,6 @@
 # importing flash modules
 from flask import Flask,render_template,request,flash,redirect,url_for,render_template_string
+import os
 
 # modules for database
 from flask_sqlalchemy import SQLAlchemy
@@ -23,10 +24,13 @@ from webforms import *
 
 #initialising app
 app = Flask(__name__)
-app.secret_key = 'some_very_secret_key'
+app.secret_key = os.environ.get('SECRET_KEY', 'default_secret_key')
 
 #initialising database
-app.config['SQLALCHEMY_DATABASE_URI']='mysql+pymysql://root:1234@localhost/events'
+database_url = os.environ.get('DATABASE_URL', 'mysql+pymysql://root:1234@localhost/events')
+if database_url.startswith("mysql://"):
+    database_url = database_url.replace("mysql://", "mysql+pymysql://", 1)
+app.config['SQLALCHEMY_DATABASE_URI'] = database_url
 db = SQLAlchemy(app)
 migrate = Migrate(app,db)
 ctx = app.app_context()
@@ -218,10 +222,10 @@ def club():
 			event_id = request.form.get('event_id')
 			event= Events.query.get(event_id)
 			try:
-				'''event.title=eform.title.data
+				event.title=eform.title.data
 				event.desc=eform.desc.data
 				event.category=eform.category.data
-				event.reg_link=eform.reglink.data'''
+				event.reg_link=eform.reglink.data
 
 				db.session.commit()
 				flash("Event edited successfully")
@@ -394,4 +398,6 @@ def delete_event(id):
 
 @app.errorhandler(404)
 def not_found(e):
-	return render_template("404.html"),404
+	form=StudentForm()
+	cform=ClubForm()
+	return render_template("404.html",form=form,cform=cform),404

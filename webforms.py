@@ -41,13 +41,12 @@ class LoginForm(FlaskForm):
 class EventForm(FlaskForm):
 	title = StringField("Event Title", validators=[DataRequired()])
 	desc = StringField("Event Description", validators=[DataRequired()],widget=TextArea())
-	category = StringField("Category", validators=[DataRequired()])
+	category = SelectField("Venue",choices=[('cultural','Cultural'),('technical',"Technical"),('arts',"Arts"),('departmental','Department level')],validators=[DataRequired()])
 	date = DateField("Event Date", format='%Y-%m-%d', validators=[DataRequired()])
 	stime = TimeField("Event Start Time", format='%H:%M', validators=[DataRequired()])
 	etime = TimeField("Event End Time", format='%H:%M', validators=[DataRequired()])
 	#venue = SelectField("Venue",choices=[(None,''),(1,"Dhwani"),(2,"Sargam"),(3,'Gazebo'),(4,'DJ Hall'),(5,'CETAA Hall')],validators=[DataRequired()])
 	reglink = StringField("Registration Link (optional)")
-	event_id = HiddenField()
 	submit = SubmitField("create_event")
 
 class ReqVenForm(FlaskForm):
